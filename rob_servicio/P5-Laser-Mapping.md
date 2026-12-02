@@ -49,13 +49,13 @@ El desarrollo del sistema de mapeo 2D mediante rejillas de ocupación (*occupanc
 
 1. **Control de sobreconfianza mediante Log-Odds y saturación**
    * **Representación probabilística (`map_logodds`):** Para evitar que la acumulación de lecturas ruidosas saturara las celdas de forma irreversible, implementé una matriz en formato **Log-Odds**, aplicando incrementos de `L_PROB_OCC = 2.5` en los impactos del láser y decrementos de `L_PROB_FREE = -0.3` a lo largo de los rayos libres (`step_size = 0.3`).
-   * **Acotación del rango (`[-5.0, 5.0]`):** Introduje límites de saturación (`L_MIN_SATURATE` y `L_MAX_SATURATE`) para evitar una inercia excesiva, permitiendo que el mapa pueda corregir celdas mal clasificadas previamente. La imagen final se renderiza aplicando umbrales sobre esta matriz (`> 0.8` ocupado, `< -0.8` libre y gris `127` para zona desconocida).
+   * **Acotación del rango (`[-5.0, 5.0]`):** Introduje límites de saturación (`L_MIN_SATURATE` y `L_MAX_SATURATE`) para evitar una inercia excesiva, permitiendo que el mapa pueda corregir celdas mal clasificadas previamente. La imagen final se forma aplicando umbrales sobre esta matriz (`> 0.8` ocupado, `< -0.8` libre y gris `127` para zona desconocida).
 
 2. **Filtro de movimiento mínimo para evitar falsos positivos**
    * **Actualización condicionada al desplazamiento:** Durante las pruebas en simulación, cuando el robot permanecía detenido o giraba en el sitio para esquivar obstáculos, la acumulación repetida de lecturas sobre las mismas celdas inflaba artificialmente su probabilidad de ocupación. Para corregirlo, añadí una condición previa en `update_map()` que omite el cálculo salvo que el robot se haya desplazado al menos `0.05 m` o rotado `0.03 rad`.
 
 3. **Evaluación de degradación por deriva odométrica**
-   * **Pose ideal frente a odometría ruidosa:** Tras validar la construcción geométrica del mapa utilizando la pose exacta del simulador (`HAL.getPose3d()`), sustituí la fuente de localización por las lecturas de odometría (`HAL.getOdom()`). Este cambio permitió observar y documentar cómo la acumulación progresiva de error angular y traslacional degrada la alineación de las paredes durante recorridos prolongados, limitación propia del mapeo sin corrección de cierre de bucle (*SLAM*).
+   * **Pose ideal frente a odometría ruidosa:** Tras validar la construcción geométrica del mapa utilizando la posición exacta (`HAL.getPose3d()`), sustituí la fuente de localización por las lecturas de odometría (`HAL.getOdom()`). Este cambio permitió observar y documentar cómo la acumulación progresiva degrada la alineación de las paredes durante recorridos prolongados.
 ---
 
 ## 5. Resultados y conclusiones
