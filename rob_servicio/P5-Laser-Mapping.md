@@ -43,7 +43,22 @@ La interfaz WebGUI muestra frame a frame esta evolución, lo que permite observa
 
 ---
 
-## 4. Resultados y conclusiones
+## 4. Desarrollo Iterativo y Progreso
+
+El desarrollo del sistema de mapeo 2D mediante rejillas de ocupación (*occupancy grids*) se centró en refinar el modelo probabilístico de actualización del mapa y analizar el impacto de la localización sobre la calidad de la reconstrucción, manteniendo una navegación reactiva básica para el desplazamiento por el entorno:
+
+1. **Control de sobreconfianza mediante Log-Odds y saturación**
+   * **Representación probabilística (`map_logodds`):** Para evitar que la acumulación de lecturas ruidosas saturara las celdas de forma irreversible, implementé una matriz en formato **Log-Odds**, aplicando incrementos de `L_PROB_OCC = 2.5` en los impactos del láser y decrementos de `L_PROB_FREE = -0.3` a lo largo de los rayos libres (`step_size = 0.3`).
+   * **Acotación del rango (`[-5.0, 5.0]`):** Introduje límites de saturación (`L_MIN_SATURATE` y `L_MAX_SATURATE`) para evitar una inercia excesiva, permitiendo que el mapa pueda corregir celdas mal clasificadas previamente. La imagen final se renderiza aplicando umbrales sobre esta matriz (`> 0.8` ocupado, `< -0.8` libre y gris `127` para zona desconocida).
+
+2. **Filtro de movimiento mínimo para evitar falsos positivos**
+   * **Actualización condicionada al desplazamiento:** Durante las pruebas en simulación, cuando el robot permanecía detenido o giraba en el sitio para esquivar obstáculos, la acumulación repetida de lecturas sobre las mismas celdas inflaba artificialmente su probabilidad de ocupación. Para corregirlo, añadí una condición previa en `update_map()` que omite el cálculo salvo que el robot se haya desplazado al menos `0.05 m` o rotado `0.03 rad`.
+
+3. **Evaluación de degradación por deriva odométrica**
+   * **Pose ideal frente a odometría ruidosa:** Tras validar la construcción geométrica del mapa utilizando la pose exacta del simulador (`HAL.getPose3d()`), sustituí la fuente de localización por las lecturas de odometría (`HAL.getOdom()`). Este cambio permitió observar y documentar cómo la acumulación progresiva de error angular y traslacional degrada la alineación de las paredes durante recorridos prolongados, limitación propia del mapeo sin corrección de cierre de bucle (*SLAM*).
+---
+
+## 5. Resultados y conclusiones
 
 El robot fue capaz de desplazarse de forma autónoma evitando obstáculos y generando un mapa en tiempo real.
 Cabe destacar que debido a la naturaleza puramente reactiva y aleatoria del algoritmo implementado no garantiza una cobertura óptima ni completa de la nave lo que impide garantizar una cobertura completa del entorno y, por tanto, la obtención de un mapa totalmente reconstruido.
@@ -52,7 +67,7 @@ En conjunto, el sistema demuestra que es posible realizar navegación autónoma 
 
 ---
 
-## 5. Funcionamiento
+## 6. Funcionamiento
 
 ### Galería de mapas obtenidos
 
