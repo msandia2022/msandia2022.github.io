@@ -83,7 +83,7 @@ A continuación se muestran algunos de los mapas obtenidos utilizando los difere
 ### Escenario A: Simulación con Odometría Perfecta
 
 <video width="600" controls>
-  <source src="msandia2022.github.io/rob_mov/nonoise.mp4" type="video/mp4">
+  <source src="rob_mov/nonoise.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
 
