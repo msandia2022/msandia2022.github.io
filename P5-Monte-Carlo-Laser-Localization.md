@@ -1,4 +1,4 @@
-# P5 - Adaptive Monte Carlo Laser Localization (AMCL)
+# P6 - Adaptive Monte Carlo Laser Localization (AMCL)
 
 ![Initialized Particles Image](recursos/particulas.png)
 
