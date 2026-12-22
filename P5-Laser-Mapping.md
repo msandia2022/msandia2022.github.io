@@ -56,6 +56,7 @@ El desarrollo del sistema de mapeo 2D mediante rejillas de ocupación (*occupanc
 
 3. **Evaluación de degradación por deriva odométrica**
    * **Pose ideal frente a odometría ruidosa:** Tras validar la construcción geométrica del mapa utilizando la posición exacta (`HAL.getPose3d()`), sustituí la fuente de localización por las lecturas de odometría (`HAL.getOdom()`). Este cambio permitió observar y documentar cómo la acumulación progresiva degrada la alineación de las paredes durante recorridos prolongados.
+
 ---
 
 ## 5. Resultados y conclusiones
