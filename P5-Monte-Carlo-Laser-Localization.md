@@ -1,6 +1,6 @@
 # P6 - Adaptive Monte Carlo Laser Localization (AMCL)
 
-![Initialized Particles Image](recursos/particulas.png)
+![Initialized Particles Image](rob_mov/AMCL_IMAGE.png)
 
 In this practice, I implemented the **Adaptive Monte Carlo Localization (AMCL)** algorithm to estimate a robot's pose within a known domestic map using laser sensor data and odometry. The algorithm employs a dynamic particle filter to maintain multiple pose hypotheses, iteratively refining them based on probabilistic sensor observations and incremental motion model predictions.
 
@@ -50,7 +50,7 @@ The final AMCL implementation evolved through several iterations to solve practi
 Here, the algorithm initializes with **600 particles** (`MAX_PARTICLES`), dynamically adapts down to a minimum of **80 particles** (`MIN_PARTICLES`), and uses **12 laser beams** for ray tracing and pose estimation.
 
 <video width="600" controls>
-  <source src="recursos/video-P5.mp4" type="video/mp4">
+  <source src="rob_mov/AMCL.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
 
